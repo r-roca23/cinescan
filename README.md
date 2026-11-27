@@ -28,7 +28,7 @@ La justificación completa está en [`docs/IDEA_Y_STACK.md`](docs/IDEA_Y_STACK.m
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com/TU_USUARIO/cinescan.git
+git clone https://github.com/r-roca23/cinescan.git
 cd cinescan
 
 # 2. Instalar las dependencias
