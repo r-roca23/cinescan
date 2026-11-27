@@ -1,16 +1,55 @@
-# React + Vite
+# 🎬 CineScan – Detector de películas y series
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+CineScan es una aplicación web instalable (PWA). Haces una foto o subes una imagen de una película o serie (un póster, una carátula, la pantalla de la tele o un fotograma) y la app te dice qué título es. Además muestra el director, el reparto principal, el tráiler y las plataformas donde verla en España.
 
-Currently, two official plugins are available:
+> Proyecto del módulo **Programación Multimedia y Dispositivos Móviles (PMDM)**, 2.º DAM.
+> Estado actual: **Actividad 1**, con la estructura base del proyecto.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack tecnológico
 
-## React Compiler
+| Parte | Tecnología |
+|---|---|
+| Interfaz | React 19 + JavaScript |
+| Bundler / servidor de desarrollo | Vite |
+| Calidad de código | Oxlint |
+| Control de versiones | Git + GitHub |
+| Publicación prevista | Vercel (URL pública), Actividad 4 |
+| APIs previstas | Claude (Anthropic) para identificar la imagen, TMDB para los datos de la película. Actividad 3 |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+La justificación completa está en [`docs/IDEA_Y_STACK.md`](docs/IDEA_Y_STACK.md).
 
-## Expanding the Oxlint configuration
+## Requisitos
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- [Node.js](https://nodejs.org) 20.19 o superior (se recomienda la versión LTS)
+- npm (viene con Node.js)
+- Git
+
+## Instalación y ejecución en otra máquina
+
+```bash
+# 1. Clonar el repositorio
+git clone https://github.com/TU_USUARIO/cinescan.git
+cd cinescan
+
+# 2. Instalar las dependencias
+npm install
+
+# 3. Arrancar en modo desarrollo
+npm run dev
+```
+
+Abre en el navegador la dirección que aparece en la terminal (normalmente http://localhost:5173).
+
+## Scripts disponibles
+
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Arranca el servidor de desarrollo con recarga automática |
+| `npm run build` | Genera la versión de producción en la carpeta `dist/` |
+| `npm run preview` | Sirve la versión de producción para probarla en local |
+| `npm run lint` | Revisa el código con Oxlint |
+
+## Documentación
+
+- [`docs/IDEA_Y_STACK.md`](docs/IDEA_Y_STACK.md): idea, público objetivo, stack y destino de publicación
+- [`docs/REGISTRO_IA.md`](docs/REGISTRO_IA.md): registro del uso de la IA durante el desarrollo
