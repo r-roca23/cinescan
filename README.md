@@ -7,14 +7,14 @@ CineScan es una aplicación web instalable (PWA). Haces una foto o subes una ima
 
 ## Stack tecnológico
 
-| Parte | Tecnología |
-|---|---|
-| Interfaz | React 19 + JavaScript |
-| Bundler / servidor de desarrollo | Vite |
-| Calidad de código | Oxlint |
-| Control de versiones | Git + GitHub |
-| Publicación prevista | Vercel (URL pública), Actividad 4 |
-| APIs previstas | Claude (Anthropic) para identificar la imagen, TMDB para los datos de la película. Actividad 3 |
+| Parte                            | Tecnología                                                                                     |
+| -------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Interfaz                         | React 19 + JavaScript                                                                          |
+| Bundler / servidor de desarrollo | Vite                                                                                           |
+| Calidad de código                | Oxlint                                                                                         |
+| Control de versiones             | Git + GitHub                                                                                   |
+| Publicación prevista             | Vercel (URL pública), Actividad 4                                                              |
+| APIs previstas                   | Claude (Anthropic) para identificar la imagen, TMDB para los datos de la película. Actividad 3 |
 
 La justificación completa está en [`docs/IDEA_Y_STACK.md`](docs/IDEA_Y_STACK.md).
 
@@ -42,12 +42,12 @@ Abre en el navegador la dirección que aparece en la terminal (normalmente http:
 
 ## Scripts disponibles
 
-| Comando | Qué hace |
-|---|---|
-| `npm run dev` | Arranca el servidor de desarrollo con recarga automática |
-| `npm run build` | Genera la versión de producción en la carpeta `dist/` |
-| `npm run preview` | Sirve la versión de producción para probarla en local |
-| `npm run lint` | Revisa el código con Oxlint |
+| Comando           | Qué hace                                                 |
+| ----------------- | -------------------------------------------------------- |
+| `npm run dev`     | Arranca el servidor de desarrollo con recarga automática |
+| `npm run build`   | Genera la versión de producción en la carpeta `dist/`    |
+| `npm run preview` | Sirve la versión de producción para probarla en local    |
+| `npm run lint`    | Revisa el código con Oxlint                              |
 
 ## Documentación
 
