@@ -1,0 +1,21 @@
+.home__hero {
+  text-align: center;
+  padding: var(--space-xl) 0;
+}
+
+.home__title {
+  font-size: var(--font-size-xxl);
+}
+
+.home__actions {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.home__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-lg);
+}
