@@ -1,0 +1,35 @@
+.movie-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.movie-card__poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.movie-card__poster--empty {
+  display: grid;
+  place-items: center;
+  font-size: var(--font-size-xxl);
+  background: linear-gradient(160deg, var(--color-surface-hover), var(--color-bg));
+}
+
+.movie-card__info {
+  padding: var(--space-md);
+}
+
+.movie-card__title {
+  font-size: var(--font-size-md);
+  margin: 0 0 var(--space-xs);
+}
+
+.movie-card__meta {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
