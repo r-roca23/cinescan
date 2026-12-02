@@ -8,8 +8,8 @@
 
 ### Público objetivo
 
-- Personas aficionadas al cine y las series de 16 a 45 años que usan el móvil a diario.
-- Quien ve un trozo de una película en un bar, en redes sociales o en casa de un amigo y no sabe cuál es.
+- Personas aficionadas al cine y las series sin ningun rango de edad de años que usan el móvil a diario.
+- Quien ve un trozo de una película en un bar, en redes sociales o en casa de un amigo y no sabe cuál es y luego se queda con la intriga pensando en que pelicula era .
 - Quien tiene varias plataformas contratadas y quiere saber rápido en cuál está un título.
 
 ### Problema que resuelve
@@ -23,17 +23,6 @@ Identificar una película o serie a partir de una imagen exige hoy buscar a mano
 | **Imagen (entrada)** | Foto tomada con la cámara del navegador o imagen subida desde la galería       |
 | **Imagen (salida)**  | Póster de la película o serie, fotos de los actores y logos de las plataformas |
 | **Vídeo**            | Tráiler oficial reproducible dentro de la ficha                                |
-
-Se cumple el mínimo exigido (imagen + vídeo).
-
-### Funcionalidades previstas por actividad
-
-| Actividad | Qué se añade a CineScan                                                                                                                 |
-| --------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| 1         | Proyecto base, repositorio, configuración y navegación entre pantallas: Inicio, Escanear y Acerca de                                    |
-| 2         | Captura y subida de foto, vista previa, modelo de datos de «Título» e historial de búsquedas guardado en local (IndexedDB/localStorage) |
-| 3         | Identificación con IA (API de Gemini, de Google, con su plan gratuito) y datos de TMDB: reparto, director, tráiler y plataformas        |
-| 4         | Compilación de producción, PWA instalable y despliegue en una URL pública                                                               |
 
 ## 2. Stack tecnológico elegido
 
@@ -52,10 +41,17 @@ Se cumple el mínimo exigido (imagen + vídeo).
 
 ### Herramientas
 
+-JavaScript: Toda la lógica de la app, es el lenguaje de la web y lo entiende cualquier navegador. Elegí JavaScript y no TypeScript para no añadir complejidad en un proyecto pequeño.
+
 - Editor: Visual Studio Code
 - Control de versiones: Git + GitHub
 - Calidad de código: Oxlint (viene con la plantilla oficial de Vite); el formateador se añadirá en la Fase 3
 - Gestor de paquetes: npm
+  -JSX: Permite escribir algo parecido a HTML dentro de JavaScript, así cada componente se lee fácil.
+  -React 19: Es la libreria mas usada para interfaces web y tiene mucha documentacion
+  -Node.js + npm: Instalar librerías y ejecutar los scripts npm viene con Node.js y es el gestor de paquetes más usado.
+  -Prettier: Deja todo el codigo en el mismo estilo
+  -Gemini + TMDB: Para reconocer la pelicula ya que los dos tienen plan gratuito
 
 ## 3. Destino de publicación (Actividad 4)
 

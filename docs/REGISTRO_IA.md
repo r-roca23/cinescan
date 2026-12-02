@@ -1,15 +1,43 @@
 # Registro de uso de la IA
 
-**Herramienta usada:** Claude (Anthropic).
+**Herramienta:** Claude (Anthropic), como asistente durante todo el proyecto.
+---
 
-**Forma de trabajo:** la IA propone el código y los comandos, primero los prueba en una copia del proyecto, y yo los ejecuto, los reviso y los subo con mis propios commits.
+## 26/11 - La idea
 
-| Fecha      | Fase                       | Qué se pidió                                                                                                           | Qué generó                                                                                                                                              | Qué se aceptó                                                            | Qué se corrigió y por qué                                                                                                                                                                                                                                                                                |
-| ---------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 26/11/2026 | Antes de leer el enunciado | Una app web que identifique películas o series por foto y muestre actores, director y plataformas                      | Un plan con frontend web y servidor Node.js, la API de Claude para la visión y TMDB para los datos, y un prototipo en HTML/JS + Express                 | La idea general y las APIs (Claude + TMDB)                               | El prototipo no se usó como base porque el enunciado pide un stack concreto (React + Vite) y construirlo por fases. Se guarda como referencia para la Actividad 3                                                                                                                                        |
-| 27/11/2026 | Fase 1                     | Redactar la idea, el público, el problema, el stack y el destino de publicación según el enunciado                     | `docs/IDEA_Y_STACK.md`                                                                                                                                  | La idea (CineScan), el stack React + Vite PWA y la publicación en Vercel | Se revisó el texto para poder defenderlo                                                                                                                                                                                                                                                                 |
-| 27/11/2026 | Fase 2                     | Pasos para crear el proyecto con el CLI oficial de Vite, subirlo a GitHub con commits progresivos y escribir el README | Una guía de comandos y el `README.md`                                                                                                                   | El README y el orden de los commits                                      | La plantilla de Vite trae Oxlint, no ESLint, así que se corrigió `IDEA_Y_STACK.md`. Mi primer `git init` se hizo en la carpeta equivocada y todo entró en un único commit: se borró ese `.git` y se rehicieron los commits dentro de `cinescan`. También hubo que configurar mi nombre y mi email en Git |
-| 28/11/2026 | Fase 3                     | Configurar el formateador, el alias `@/`, el `.env.example` y el `.gitignore`                                          | `.prettierrc.json`, `.prettierignore`, `vite.config.js`, `jsconfig.json`, `.env.example` y `.gitignore`                                                 | Todo                                                                     | Se me olvidó descomprimir el zip y el primer commit de Prettier salió sin sus archivos. Se añadieron con `git commit --amend` antes de hacer push. Al commit del alias también le faltaba `main.jsx` y se corrigió igual                                                                                 |
-| 29/11/2026 | Fase 4                     | Organizar `src/`, crear 3 pantallas con navegación, componentes reutilizables y tema global                            | `src/` organizado por funcionalidad, con `Header`, `Button`, `MovieCard`, `theme.css` y las pantallas Inicio, Escanear y Acerca de, usando React Router | La estructura por funcionalidad y los componentes                        | Se borraron los restos de la plantilla de Vite (logos, contador y CSS). El botón "Hacer foto" se dejó desactivado porque la cámara corresponde a la Actividad 2                                                                                                                                          |
-| 30/11/2026 | Fase 5                     | Documentar la arquitectura, revisar críticamente el esqueleto y completar este registro                                | `docs/ARQUITECTURA.md` y esta tabla                                                                                                                     | La documentación                                                         | Se revisó la documentación para poder defenderla                                                                                                                                                                                                                                                         |
-| 02/12/2026 | Revisión final             | Simplificar el proyecto para que sea fácil de entender y explicar, sin dejar de cumplir la rúbrica                     | Una versión con un solo `index.css`, `src/pages/` en lugar de `src/features/`, componentes más cortos y sin archivos sobrantes                          | Todos los cambios                                                        | Se quitaron `jsconfig.json`, los CSS de cada componente y tres librerías de depuración de Vite que no se usaban. Se añadió `.prettierrc.json`, que no se había subido. Se cambió Claude por Gemini como IA prevista para la Actividad 3 porque tiene plan gratuito                                       |
+- Qué pedí: ayuda para pensar una app que reconozca películas y series por foto.
+- Qué generó: la idea de CineScan y qué APIs se podían usar.
+- Qué acepté: la idea y usar TMDB para sacar los datos de las películas.
+- Qué corregí y por qué: su primer prototipo tenía un servidor propio y era
+  demasiado para esta actividad, así que no lo usé.
+
+## 27/11 - Fase 1: idea y stack
+
+- Qué pedí: redactar la idea de la app y el stack elegido.
+- Qué generó: docs/IDEA_Y_STACK.md.
+- Qué acepté: el texto, con React + Vite y la publicación en Vercel.
+- Qué corregí y por qué: decía que la plantilla traía ESLint, pero trae Oxlint.
+  Lo cambié.
+
+## 27/11 - Fase 2: crear el proyecto y subirlo a GitHub
+
+- Qué pedí: los pasos para crear el proyecto y subirlo a GitHub.
+- Qué generó: los comandos de Vite y Git, el index.html y el README.md.
+- Qué acepté: los comandos y el README.
+- Qué corregí y por qué: hice git init en la carpeta equivocada y todo entró en
+  un solo commit. Lo borré y rehíce los commits dentro de la carpeta cinescan.
+
+## 28/11 - Fase 3: archivos de configuración
+
+- Qué pedí: configurar el alias @, el formateador, el .env.example y el .gitignore.
+- Qué generó: una guia detallada paso a paso que me dijera cmo crear y porque cada archivo desde cero
+- Qué acepté: todo.
+- Qué corregí y por qué: en un commit se me olvidaron archivos y lo arreglé con
+  git commit --amend antes de subirlo.
+
+## 30/11 - Fase 4: documentación
+
+- Qué pedí: documentar la arquitectura del proyecto.
+- Qué generó: docs/ARQUITECTURA.md.
+- Qué acepté: el documento.
+- Qué corregí y por qué: lo revisé entero para poder explicarlo.
