@@ -1,21 +1,7 @@
-// Componente reutilizable: botón con dos variantes (primary / secondary).
-// Si recibe "to", se comporta como un enlace de navegación.
-import { Link } from 'react-router'
-import './Button.css'
-
-export default function Button({ children, variant = 'primary', to, ...props }) {
-  const className = `button button--${variant}`
-
-  if (to) {
-    return (
-      <Link to={to} className={className}>
-        {children}
-      </Link>
-    )
-  }
-
+// Botón con el estilo de la app. Se usa igual que un <button> normal.
+export default function Button({ children, disabled, onClick }) {
   return (
-    <button className={className} {...props}>
+    <button className="button" disabled={disabled} onClick={onClick}>
       {children}
     </button>
   )

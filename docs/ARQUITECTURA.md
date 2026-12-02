@@ -1,116 +1,101 @@
-# Arquitectura del proyecto CineScan
+# Arquitectura de CineScan
 
-Este documento explica la estructura del repositorio: qué hace cada archivo de la raíz y cada carpeta de `src/`, y por qué está organizado así.
+Qué hace cada archivo y cada carpeta del proyecto, y por qué está organizado así.
 
 ## 1. Árbol del proyecto
 
 ```
 cinescan/
-├── docs/                      → documentación del proyecto
-│   ├── ARQUITECTURA.md        → este documento
-│   ├── IDEA_Y_STACK.md        → idea, público, stack y destino de publicación
-│   └── REGISTRO_IA.md         → registro del uso de la IA
-├── public/                    → archivos estáticos que se copian tal cual
-│   └── favicon.svg            → icono de la pestaña del navegador
-├── src/                       → código fuente de la aplicación
-│   ├── main.jsx               → punto de entrada
-│   ├── App.jsx                → estructura común y rutas
-│   ├── styles/
-│   │   └── theme.css          → tema global (colores, tipografía, espaciado)
-│   ├── components/            → componentes reutilizables
-│   │   ├── Header.jsx / .css
-│   │   ├── Button.jsx / .css
-│   │   └── MovieCard.jsx / .css
-│   └── features/              → una carpeta por funcionalidad (pantalla)
-│       ├── home/              → Inicio
-│       ├── scan/              → Escanear
-│       └── about/             → Acerca de
-├── .env.example               → plantilla de variables de entorno (sin secretos)
-├── .gitignore                 → archivos que Git no debe subir
-├── .oxlintrc.json             → reglas del linter (Oxlint)
-├── .prettierrc.json           → reglas del formateador (Prettier)
-├── .prettierignore            → archivos que Prettier no formatea
-├── index.html                 → página HTML base donde se monta React
-├── jsconfig.json              → alias @/ para que VS Code entienda las rutas
-├── package.json               → manifiesto: dependencias y scripts
-├── package-lock.json          → lockfile: versiones exactas instaladas
-├── README.md                  → descripción e instrucciones de instalación
-└── vite.config.js             → configuración de Vite (plugin React y alias @/)
+├── docs/
+│   ├── ARQUITECTURA.md      → este documento
+│   ├── IDEA_Y_STACK.md      → la idea de la app y el stack elegido
+│   └── REGISTRO_IA.md       → cómo he usado la IA
+├── public/
+│   └── favicon.svg          → icono de la pestaña del navegador
+├── src/
+│   ├── main.jsx             → punto de entrada
+│   ├── App.jsx              → cabecera + rutas de las pantallas
+│   ├── index.css            → estilos globales de toda la app
+│   ├── components/          → piezas que se reutilizan
+│   │   ├── Header.jsx
+│   │   ├── Button.jsx
+│   │   └── MovieCard.jsx
+│   └── pages/               → un archivo por pantalla
+│       ├── HomePage.jsx
+│       ├── ScanPage.jsx
+│       └── AboutPage.jsx
+├── .env.example             → plantilla de variables de entorno, sin claves reales
+├── .gitignore               → lo que Git no debe subir
+├── .oxlintrc.json           → reglas del linter
+├── .prettierrc.json         → reglas del formateador
+├── index.html               → la página HTML donde se monta React
+├── package.json             → dependencias y scripts
+├── package-lock.json        → versiones exactas de las dependencias
+├── README.md                → qué es la app y cómo ejecutarla
+└── vite.config.js           → configuración de Vite y alias @
 ```
 
-**Carpetas generadas (no se suben a Git):**
+**Lo que no se sube a GitHub** (está en `.gitignore`):
 
-- `node_modules/`: las dependencias que instala `npm install`.
-- `dist/`: la versión de producción que genera `npm run build`.
-- `.env.local`: las variables reales de cada máquina.
-
-Las tres están en `.gitignore`.
+- `node_modules/`: las librerías que descarga `npm install`.
+- `dist/`: la versión final que genera `npm run build`.
+- `.env.local`: mis claves reales.
 
 ## 2. Archivos de la raíz
 
-| Archivo             | Función                                                                                                                                                                                                                   |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `package.json`      | Manifiesto del proyecto: nombre, dependencias (`react`, `react-dom`, `react-router`), dependencias de desarrollo (`vite`, `oxlint`, `prettier`…) y scripts (`dev`, `build`, `preview`, `lint`, `format`, `format:check`). |
-| `package-lock.json` | Guarda la versión exacta de cada dependencia, para que en cualquier máquina se instale lo mismo. Se versiona en Git.                                                                                                      |
-| `vite.config.js`    | Configura Vite: activa el plugin de React y define el alias `@` → `src/`, para escribir `import Button from '@/components/Button.jsx'` en vez de rutas relativas largas.                                                  |
-| `jsconfig.json`     | Repite el alias `@/` para que VS Code autocomplete las rutas y pueda saltar a los archivos.                                                                                                                               |
-| `index.html`        | Única página HTML. Contiene `<div id="root">`, donde React dibuja la app, y carga `src/main.jsx`.                                                                                                                         |
-| `.oxlintrc.json`    | Reglas del linter Oxlint, por ejemplo las reglas de los hooks de React. Se ejecuta con `npm run lint`.                                                                                                                    |
-| `.prettierrc.json`  | Estilo del código: sin punto y coma, comillas simples y líneas de 100 caracteres como máximo. Se aplica con `npm run format`.                                                                                             |
-| `.prettierignore`   | Excluye del formateo `dist`, `node_modules` y el lockfile.                                                                                                                                                                |
-| `.gitignore`        | Evita subir dependencias, compilados, cachés y archivos de entorno con secretos (`.env`, `.env.local`…). Deja pasar `.env.example`.                                                                                       |
-| `.env.example`      | Lista las variables de entorno que necesita el proyecto, con valores ficticios. Cada persona lo copia como `.env.local` y pone sus valores reales.                                                                        |
-| `README.md`         | Explica qué es la app, el stack y cómo instalarla y ejecutarla en otra máquina.                                                                                                                                           |
+| Archivo             | Para qué sirve                                                                                                                         |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `package.json`      | Lista las librerías que usa el proyecto (React, React Router, Vite, Oxlint, Prettier) y los scripts como `npm run dev`.                |
+| `package-lock.json` | Guarda la versión exacta de cada librería para que en otro ordenador se instale lo mismo. Lo crea npm solo y sí se sube a Git.         |
+| `vite.config.js`    | Activa el plugin de React y crea el alias `@`, que apunta a `src`. Así escribo `@/components/Header.jsx` en vez de `../../components`. |
+| `index.html`        | La única página HTML. Tiene un `<div id="root">` donde React pinta la app y carga `src/main.jsx`.                                      |
+| `.oxlintrc.json`    | Configura Oxlint, el linter: revisa el código buscando errores, por ejemplo hooks de React mal usados. Se ejecuta con `npm run lint`.  |
+| `.prettierrc.json`  | Configura Prettier, el formateador: sin punto y coma, comillas simples y líneas de 100 caracteres. Se ejecuta con `npm run format`.    |
+| `.gitignore`        | Evita subir `node_modules`, `dist` y los archivos `.env` con claves. Deja subir `.env.example`.                                        |
+| `.env.example`      | Dice qué variables hacen falta (clave de Gemini y token de TMDB) con valores de mentira. Se copia como `.env.local` y se rellena.      |
+| `README.md`         | Explica la app y cómo instalarla y arrancarla en otro ordenador.                                                                       |
 
-## 3. Carpetas de `src/`
+## 3. La carpeta `src`
 
-| Carpeta / archivo | Función                                                                                                                                                                                                                                                                                                                                                                                          |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `main.jsx`        | **Punto de entrada.** Monta React en `#root`, activa `StrictMode`, envuelve la app en `BrowserRouter` (configuración global de la navegación) y carga el tema global.                                                                                                                                                                                                                            |
-| `App.jsx`         | Estructura común de todas las pantallas: la cabecera (`Header`) y la zona donde se muestra la pantalla actual según la ruta (`/`, `/escanear`, `/acerca-de`). Si la ruta no existe, redirige a Inicio.                                                                                                                                                                                           |
-| `styles/`         | **Tema global.** `theme.css` define con variables CSS (`--color-…`, `--font-size-…`, `--space-…`) todos los colores, tamaños de letra y espaciados, más los estilos base. Ningún otro archivo escribe colores a mano: todos usan estas variables.                                                                                                                                                |
-| `components/`     | **Componentes reutilizables**, que no dependen de ninguna pantalla concreta: <br>• `Header`: logo y menú de navegación, que marca la página activa. <br>• `Button`: botón con variantes `primary` y `secondary`; si recibe `to`, funciona como enlace. <br>• `MovieCard`: tarjeta de película o serie (póster, título, tipo y año). <br>Cada componente tiene al lado su propio `.css`.          |
-| `features/`       | **Una carpeta por funcionalidad.** Cada una contiene su pantalla y sus estilos: <br>• `home/`: pantalla de Inicio con la presentación y los ejemplos. <br>• `scan/`: pantalla Escanear, para elegir una imagen y verla en una vista previa. Aquí irán la cámara (Actividad 2) y la identificación con IA (Actividad 3). <br>• `about/`: pantalla Acerca de, con cómo funciona y las tecnologías. |
+| Archivo / carpeta | Para qué sirve                                                                                                                                       |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `main.jsx`        | **Punto de entrada.** Es lo primero que se ejecuta: arranca React, activa las rutas con `BrowserRouter` y carga `index.css`.                         |
+| `App.jsx`         | Pinta siempre el `Header` y debajo la pantalla que toca según la URL: `/`, `/escanear` o `/acerca-de`. Si la URL no existe, vuelve a `/`.            |
+| `index.css`       | **Estilos globales.** Arriba están los colores, la fuente y los espacios como variables CSS. Si cambio un color ahí, cambia en toda la app.          |
+| `components/`     | **Componentes reutilizables:** `Header` (nombre de la app y menú), `Button` (botón con el estilo de la app) y `MovieCard` (tarjeta de una película). |
+| `pages/`          | **Una pantalla por archivo:** `HomePage` (inicio con ejemplos), `ScanPage` (subir una imagen y verla) y `AboutPage` (cómo funciona la app).          |
 
-## 4. Por qué `src/` está organizado por funcionalidad (_feature-based_)
+## 4. Por qué está organizado así
 
-Se ha elegido una organización **por funcionalidad** en lugar de **por capas** (`pages/`, `services/`, `hooks/`, `utils/`…) por estos motivos:
+He organizado `src` **por capas**: las pantallas en `pages/` y las piezas reutilizables en `components/`.
 
-1. **Cohesión.** Todo lo de una funcionalidad está junto. Por ejemplo, cuando en las actividades 2 y 3 se añadan la cámara, el servicio que llama a la IA o el historial, irán dentro de `features/scan/` o de una nueva carpeta `features/history/`, sin repartirse por cinco carpetas distintas.
-2. **Bajo acoplamiento.** Las pantallas (`features/`) solo dependen de `components/` y de `styles/`, nunca unas de otras. Así se puede cambiar o borrar una funcionalidad sin romper las demás.
-3. **Crece bien.** Para añadir una pantalla nueva basta con crear una carpeta más dentro de `features/` y una línea en `App.jsx`.
-4. **Sin carpetas vacías.** Solo existen las carpetas que se usan ahora. Las carpetas `services/` y `hooks/` se crearán dentro de cada funcionalidad cuando hagan falta, en la Actividad 2 o en la 3.
+- **Es la forma más simple para una app pequeña.** CineScan tiene 3 pantallas y 3 componentes. Separarlo por funcionalidades crearía carpetas con un solo archivo dentro.
+- **Cada carpeta tiene una sola responsabilidad** (cohesión): en `pages/` solo hay pantallas y en `components/` solo hay piezas sueltas.
+- **Bajo acoplamiento:** los componentes no saben nada de las pantallas. Puedo borrar una pantalla y el resto sigue funcionando.
+- **Solo existen las carpetas que se usan.** Cuando en la Actividad 3 llame a Gemini y a TMDB, crearé una carpeta `services/` para ese código.
 
-**Regla de dependencias:**
-
-```
-main.jsx → App.jsx → features/* → components/* → styles/theme.css
-```
-
-Un archivo solo puede importar hacia la derecha. Un componente de `components/` nunca importa nada de `features/`.
+**Regla de dependencias:** `main.jsx → App.jsx → pages/ → components/`. Una pantalla puede usar componentes, pero un componente nunca importa una pantalla.
 
 ## 5. Scripts
 
-| Script                 | Qué hace                                                               |
-| ---------------------- | ---------------------------------------------------------------------- |
-| `npm run dev`          | Servidor de desarrollo con recarga automática en http://localhost:5173 |
-| `npm run build`        | Genera la versión de producción en `dist/`                             |
-| `npm run preview`      | Sirve `dist/` en local para probarla                                   |
-| `npm run lint`         | Revisa el código con Oxlint                                            |
-| `npm run format`       | Formatea todo el proyecto con Prettier                                 |
-| `npm run format:check` | Comprueba el formato sin cambiar nada                                  |
+| Script                 | Qué hace                                                     |
+| ---------------------- | ------------------------------------------------------------ |
+| `npm run dev`          | Arranca la app en http://localhost:5173 y recarga al guardar |
+| `npm run build`        | Crea la versión final en `dist/`                             |
+| `npm run preview`      | Abre la versión de `dist/` para probarla                     |
+| `npm run lint`         | Revisa el código con Oxlint                                  |
+| `npm run format`       | Ordena el formato del código con Prettier                    |
+| `npm run format:check` | Comprueba el formato sin cambiar nada                        |
 
-## 6. Revisión crítica del esqueleto generado con IA
+## 6. Revisión del código generado con IA
 
-Lista de revisión aplicada al proyecto generado con ayuda de la IA:
-
-| Punto revisado                         | Resultado                                                                                                                                                                                                            | Conclusión / acción                                                                                                                                                                                                                                                                                        |
-| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Sobreingeniería**                    | La IA propuso al principio un prototipo con servidor Node.js propio y varias APIs, demasiado para la Actividad 1.                                                                                                    | Se descartó y se dejó solo lo que pide esta actividad. No se han añadido librerías de estado global, de UI ni TypeScript porque todavía no hacen falta. Solo hay 3 dependencias de producción.                                                                                                             |
-| **Archivos sobrantes de la plantilla** | La plantilla de Vite traía logos, un contador de ejemplo, `App.css`, `index.css` e `icons.svg`.                                                                                                                      | Se borraron en un commit propio. No queda código de ejemplo.                                                                                                                                                                                                                                               |
-| **Secretos**                           | Las claves de Claude y TMDB no pueden estar en el código ni en el navegador.                                                                                                                                         | `.env.local` está en `.gitignore` y se comprobó con `git status` que no se sube. `.env.example` solo lleva valores ficticios. Se documentó que las claves **no** pueden llevar el prefijo `VITE_`, porque Vite las metería en el JavaScript del navegador. En la Actividad 3 irán en funciones serverless. |
-| **Fronteras en `src/`**                | Se comprobó que ningún componente importa nada de `features/` y que ninguna pantalla importa a otra.                                                                                                                 | Se cumple la regla de dependencias del apartado 4.                                                                                                                                                                                                                                                         |
-| **Alias y rutas**                      | Las importaciones usan `@/`, sin rutas como `../../`.                                                                                                                                                                | El alias está configurado en Vite (`vite.config.js`) y en VS Code (`jsconfig.json`).                                                                                                                                                                                                                       |
-| **Calidad**                            | `npm run lint` da 0 avisos y 0 errores, `npm run format:check` pasa y `npm run build` funciona.                                                                                                                      | Correcto.                                                                                                                                                                                                                                                                                                  |
-| **Capacidad de explicar cada archivo** | Se ha revisado cada archivo y carpeta y se ha documentado en las tablas anteriores.                                                                                                                                  | No hay ningún archivo en el repositorio cuya función no se pueda explicar.                                                                                                                                                                                                                                 |
-| **Errores de la IA detectados**        | La IA indicó al principio usar ESLint, pero la plantilla actual de Vite trae Oxlint. También hubo fallos al seguir los pasos: un `git init` en la carpeta equivocada y archivos copiados que no llegaron a copiarse. | Se corrigió la documentación. Los errores de Git se arreglaron rehaciendo los commits o con `git commit --amend` antes de hacer push.                                                                                                                                                                      |
+| Punto revisado                  | Qué encontré                                                                                                                                                                | Qué hice                                                                                                                                                      |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Sobreingeniería**             | La primera versión tenía un CSS por componente, una carpeta por pantalla, nombres de clases largos, un `jsconfig.json` y tres librerías de depuración de Vite que no usaba. | Lo simplifiqué: un solo `index.css`, carpeta `pages/`, nombres de clases cortos y fuera las librerías y archivos que no hacían falta.                         |
+| **Archivos de la plantilla**    | La plantilla de Vite traía logos, un contador de ejemplo y CSS de ejemplo.                                                                                                  | Los borré. No queda código de ejemplo.                                                                                                                        |
+| **Secretos**                    | Las claves de Gemini y TMDB no pueden estar en el código ni en el navegador.                                                                                                | `.env.local` está en `.gitignore` y comprobé con `git status` que no se sube. Las claves no llevan `VITE_` delante para que Vite no las meta en el navegador. |
+| **Formateador**                 | Al revisar el repositorio vi que `.prettierrc.json` no se había llegado a subir, así que `npm run format:check` fallaba.                                                    | Lo añadí y formateé todo el proyecto.                                                                                                                         |
+| **Fronteras en `src`**          | Comprobé que ningún componente importa una pantalla y que las pantallas no se importan entre sí.                                                                            | Se cumple la regla de dependencias.                                                                                                                           |
+| **Calidad**                     | `npm run lint` da 0 errores, `npm run format:check` pasa y `npm run build` funciona.                                                                                        | Correcto.                                                                                                                                                     |
+| **Saber explicar cada archivo** | He repasado cada archivo y carpeta y están todos en las tablas de arriba.                                                                                                   | No hay ningún archivo que no sepa explicar.                                                                                                                   |
+| **Errores de la IA**            | La IA dijo al principio que la plantilla usaba ESLint, pero trae Oxlint. También hubo fallos míos con Git (un `git init` en la carpeta equivocada).                         | Corregí la documentación y rehíce los commits antes de subirlos.                                                                                              |

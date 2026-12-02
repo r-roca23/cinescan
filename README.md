@@ -7,15 +7,15 @@ CineScan es una aplicación web instalable (PWA). Haces una foto o subes una ima
 
 ## Stack tecnológico
 
-| Parte                            | Tecnología                                                                                     |
-| -------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Interfaz                         | React 19 + JavaScript                                                                          |
-| Navegación                       | React Router                                                                                   |
-| Bundler / servidor de desarrollo | Vite                                                                                           |
-| Calidad de código                | Oxlint (linter) + Prettier (formateador)                                                       |
-| Control de versiones             | Git + GitHub                                                                                   |
-| Publicación prevista             | Vercel (URL pública), Actividad 4                                                              |
-| APIs previstas                   | Claude (Anthropic) para identificar la imagen, TMDB para los datos de la película. Actividad 3 |
+| Parte                            | Tecnología                                                                                                  |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Interfaz                         | React 19 + JavaScript                                                                                       |
+| Navegación                       | React Router                                                                                                |
+| Bundler / servidor de desarrollo | Vite                                                                                                        |
+| Calidad de código                | Oxlint (linter) + Prettier (formateador)                                                                    |
+| Control de versiones             | Git + GitHub                                                                                                |
+| Publicación prevista             | Vercel (URL pública), Actividad 4                                                                           |
+| APIs previstas                   | Gemini (Google, plan gratuito) para identificar la imagen y TMDB para los datos de la película. Actividad 3 |
 
 La justificación completa está en [`docs/IDEA_Y_STACK.md`](docs/IDEA_Y_STACK.md).
 

@@ -30,9 +30,9 @@ Se cumple el mínimo exigido (imagen + vídeo).
 
 | Actividad | Qué se añade a CineScan                                                                                                                 |
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| 1         | Proyecto base, repositorio, configuración y navegación entre pantallas: Inicio, Escanear, Historial y Acerca de                         |
+| 1         | Proyecto base, repositorio, configuración y navegación entre pantallas: Inicio, Escanear y Acerca de                                    |
 | 2         | Captura y subida de foto, vista previa, modelo de datos de «Título» e historial de búsquedas guardado en local (IndexedDB/localStorage) |
-| 3         | Identificación con IA (API de Claude, de Anthropic) y datos de TMDB: reparto, director, tráiler y plataformas                           |
+| 3         | Identificación con IA (API de Gemini, de Google, con su plan gratuito) y datos de TMDB: reparto, director, tráiler y plataformas        |
 | 4         | Compilación de producción, PWA instalable y despliegue en una URL pública                                                               |
 
 ## 2. Stack tecnológico elegido
@@ -45,7 +45,7 @@ Se cumple el mínimo exigido (imagen + vídeo).
 - **Una sola base de código** sirve para móvil, tablet y PC. Como PWA, se puede instalar en la pantalla de inicio igual que una app.
 - **Vite** arranca y recarga muy rápido. Además ofrece variables de entorno (`.env`), alias de rutas (`@/` → `src/`) y build de producción sin configuración extra, que es justo lo que piden las fases 3 y 4.
 - **React** permite dividir la interfaz en componentes reutilizables (cabecera, tarjeta de película, botón…) y tiene la comunidad más grande, así que es fácil encontrar documentación.
-- **Las APIs externas** (Claude y TMDB) se consumen por HTTP, así que encajan bien en una app web.
+- **Las APIs externas** (Gemini y TMDB) se consumen por HTTP, así que encajan bien en una app web.
 - **Alternativas descartadas:**
   - Flutter o Kotlin: obligarían a aprender Dart o Kotlin y a publicar en tiendas de apps, lo que es más lento para este proyecto.
   - Ionic/Capacitor: añade una capa nativa que esta app no necesita.
@@ -61,4 +61,4 @@ Se cumple el mínimo exigido (imagen + vídeo).
 
 **URL pública** desplegada en **Vercel** (plan gratuito), conectada al repositorio de GitHub para que cada `push` publique la nueva versión.
 
-Además, Vercel permite crear **funciones serverless** (carpeta `api/`). Ahí se guardarán las claves de Claude y TMDB como variables de entorno del servidor, de forma que **nunca lleguen al navegador**. Así se cumple el requisito de no exponer secretos.
+Además, Vercel permite crear **funciones serverless** (carpeta `api/`). Ahí se guardarán las claves de Gemini y TMDB como variables de entorno del servidor, de forma que **nunca lleguen al navegador**. Así se cumple el requisito de no exponer secretos.

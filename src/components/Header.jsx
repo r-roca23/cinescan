@@ -1,30 +1,16 @@
-// Componente reutilizable: cabecera con el logo y el menú de navegación.
-import { Link, NavLink } from 'react-router'
-import './Header.css'
-
-const LINKS = [
-  { to: '/', label: 'Inicio' },
-  { to: '/escanear', label: 'Escanear' },
-  { to: '/acerca-de', label: 'Acerca de' },
-]
+// Cabecera con el nombre de la app y el menú.
+import { NavLink } from 'react-router'
 
 export default function Header() {
   return (
     <header className="header">
-      <Link to="/" className="header__logo">
+      <NavLink to="/" className="logo">
         🎬 CineScan
-      </Link>
-      <nav className="header__nav">
-        {LINKS.map((link) => (
-          <NavLink
-            key={link.to}
-            to={link.to}
-            end
-            className={({ isActive }) => 'header__link' + (isActive ? ' header__link--active' : '')}
-          >
-            {link.label}
-          </NavLink>
-        ))}
+      </NavLink>
+      <nav className="nav">
+        <NavLink to="/">Inicio</NavLink>
+        <NavLink to="/escanear">Escanear</NavLink>
+        <NavLink to="/acerca-de">Acerca de</NavLink>
       </nav>
     </header>
   )
